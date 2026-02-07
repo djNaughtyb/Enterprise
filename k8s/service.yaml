@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: empire-enterprise-service
+spec:
+  selector:
+    app: empire-enterprise
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
+  type: LoadBalancer

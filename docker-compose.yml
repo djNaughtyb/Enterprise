@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  enterprise-backend:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - mongodb
+      - redis
+      - vault
+      - opa
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:6
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=admin123
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  vault:
+    image: hashicorp/vault:1.15
+    ports:
+      - "8200:8200"
+    environment:
+      - VAULT_DEV_ROOT_TOKEN_ID=root
+    restart: unless-stopped
+
+  opa:
+    image: openpolicyagent/opa:0.60.0
+    ports:
+      - "8181:8181"
+    command: ["run", "--server", "--log-level=debug"]
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
+  redis_data:

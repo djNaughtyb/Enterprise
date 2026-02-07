@@ -1,0 +1,11 @@
+{
+  "title": "Enterprise Node.js Backend",
+  "description": "Global-scale backend with multi-region, SSO, GDPR/CCPA compliance, Prometheus monitoring, and automated audit trails. For regulated industries.",
+  "price": 2499,
+  "tier": "enterprise",
+  "framework": "nodejs",
+  "features": ["Multi-Region Deployment", "SSO (OAuth2/SAML)", "GDPR/CCPA Compliance", "Audit Logs", "Prometheus + Grafana", "Automated Compliance Checks", "Zero Trust Auth", "End-to-End Encryption", "Disaster Recovery", "Dedicated Support"],
+  "stack": ["Node.js", "Express", "MongoDB", "Redis", "Kubernetes", "SSO", "Prometheus", "Grafana", "Vault", "OpenPolicyAgent"],
+  "launch": "helm install empire ./helm --namespace enterprise",
+  "upgrade_to": "custom"
+}

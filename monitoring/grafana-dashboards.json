@@ -1,0 +1,17 @@
+{
+  "title": "EMPIRE Enterprise Metrics",
+  "panels": [
+    {
+      "title": "API Requests",
+      "type": "graph",
+      "datasource": "Prometheus",
+      "targets": [{"expr": "http_requests_total"}]
+    },
+    {
+      "title": "Database Latency",
+      "type": "graph",
+      "datasource": "Prometheus",
+      "targets": [{"expr": "mongodb_query_time_seconds"}]
+    }
+  ]
+}
